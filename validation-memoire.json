@@ -1,0 +1,190 @@
+{
+  "date": "2026-11-20",
+  "checkpointRevision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+  "webRelease": "808c873b05d00e5ffabba56bce2849f4ec18f482b49dc3748bd5b8545e7dd0de",
+  "calibration": [
+    {
+      "platform": "ThinkPad · Intel Xe-LPG · X11/Vulkan",
+      "browser": "Chromium 156.0.8078.79",
+      "kv": "fp32",
+      "contextTokens": 32768,
+      "prefixBudgetMiB": 512,
+      "modelTargetMiB": {
+        "ram": 705,
+        "gpu": 7869
+      },
+      "isolatedRamMiB": 3945,
+      "isolatedGpuMiB": 7869,
+      "verifiedJointMiB": {
+        "ram": 705,
+        "gpu": 7869
+      },
+      "largestVerifiedBindingBytes": 402653184,
+      "targetReached": true,
+      "stop": "ceiling",
+      "expertProfile": {
+        "fixedWeights": "resident",
+        "cacheMode": "resident",
+        "ramMiB": 0,
+        "gpuMiB": 3240,
+        "prefixMiB": 512
+      },
+      "recoveredAfterRendererCrash": {
+        "phase": "combined",
+        "lastVerifiedMiB": {
+          "ram": 32,
+          "gpu": 16
+        },
+        "pendingMiB": {
+          "ram": 64,
+          "gpu": 16
+        }
+      }
+    },
+    {
+      "platform": "ThinkPad · Intel Xe-LPG · X11/Vulkan",
+      "browser": "Brave 1.100.58",
+      "kv": "fp32",
+      "contextTokens": 32768,
+      "prefixBudgetMiB": 512,
+      "modelTargetMiB": {
+        "ram": 705,
+        "gpu": 7869
+      },
+      "isolatedRamMiB": 3945,
+      "isolatedGpuMiB": 7869,
+      "verifiedJointMiB": {
+        "ram": 705,
+        "gpu": 7869
+      },
+      "largestVerifiedBindingBytes": 402653184,
+      "targetReached": true,
+      "stop": "ceiling",
+      "expertProfile": {
+        "fixedWeights": "resident",
+        "cacheMode": "resident",
+        "ramMiB": 0,
+        "gpuMiB": 3240,
+        "prefixMiB": 512
+      },
+      "recoveredAfterRendererCrash": {
+        "phase": "gpu",
+        "lastVerifiedMiB": {
+          "ram": 0,
+          "gpu": 16
+        },
+        "pendingMiB": {
+          "ram": 0,
+          "gpu": 32
+        }
+      }
+    },
+    {
+      "platform": "Pixel 8 Pro · Android 17",
+      "browser": "Brave 1.99.57",
+      "kv": "fp32",
+      "contextTokens": 32768,
+      "prefixBudgetMiB": 64,
+      "modelTargetMiB": {
+        "ram": 615,
+        "gpu": 7421
+      },
+      "isolatedRamMiB": 3855,
+      "isolatedGpuMiB": 7421,
+      "verifiedJointMiB": {
+        "ram": 615,
+        "gpu": 6400
+      },
+      "largestVerifiedBindingBytes": 402653184,
+      "targetReached": false,
+      "stop": "slow-page",
+      "expertProfile": {
+        "cacheMode": "tiered",
+        "ramMiB": 96,
+        "gpuMiB": 2048,
+        "fixedWeights": "paged",
+        "prefixMiB": 64
+      },
+      "persisted": true
+    },
+    {
+      "platform": "Pixel 8 Pro · Android 17",
+      "browser": "Brave 1.99.57",
+      "kv": "fp8",
+      "contextTokens": 32768,
+      "prefixBudgetMiB": 64,
+      "modelTargetMiB": {
+        "ram": 615,
+        "gpu": 5272
+      },
+      "isolatedRamMiB": 3855,
+      "isolatedGpuMiB": 5272,
+      "verifiedJointMiB": {
+        "ram": 615,
+        "gpu": 5272
+      },
+      "largestVerifiedBindingBytes": 102236160,
+      "targetReached": true,
+      "stop": "ceiling",
+      "expertProfile": {
+        "fixedWeights": "resident",
+        "cacheMode": "resident",
+        "ramMiB": 0,
+        "gpuMiB": 3240,
+        "prefixMiB": 64
+      },
+      "persisted": true
+    }
+  ],
+  "realEngine": [
+    {
+      "platform": "ThinkPad · Intel Xe-LPG · X11/Vulkan",
+      "browser": "Chromium 156.0.8078.79",
+      "kvFormat": "fp32",
+      "residentExpertBytes": 3397386240,
+      "allocatedKvTokens": 32768,
+      "allocatedKvBytes": 2818572288,
+      "trackedGpuBytes": 7511990700,
+      "promptTokens": 48,
+      "predictedTokenIds": [
+        17,
+        488
+      ],
+      "elapsedSeconds": 95.69,
+      "source": "Q4 local, mêmes poids que la démo, HTTP Range sur localhost"
+    },
+    {
+      "platform": "ThinkPad · Intel Xe-LPG · X11/Vulkan",
+      "browser": "Brave 1.100.58",
+      "kvFormat": "fp32",
+      "residentExpertBytes": 3397386240,
+      "allocatedKvTokens": 32768,
+      "allocatedKvBytes": 2818572288,
+      "trackedGpuBytes": 7511990700,
+      "promptTokens": 48,
+      "predictedTokenIds": [
+        17,
+        488
+      ],
+      "elapsedSeconds": 59.33,
+      "source": "Q4 local, mêmes poids que la démo, HTTP Range sur localhost"
+    },
+    {
+      "platform": "Pixel 8 Pro · Android 17",
+      "browser": "Brave 1.99.57",
+      "kvFormat": "fp8",
+      "residentExpertBytes": 3397386240,
+      "verifiedBankCount": 36,
+      "allocatedKvTokens": 32768,
+      "allocatedKvBytes": 715653120,
+      "trackedGpuBytes": 5409071532,
+      "promptTokens": 48,
+      "predictedTokenIds": [
+        17,
+        488
+      ],
+      "elapsedSeconds": 144.29,
+      "source": "Q4 local par HTTP Range sur USB/ADB"
+    }
+  ]
+}

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <title>Olala · Chat WebGPU</title>
+    <link rel="stylesheet" href="chat.css" />
+    <script type="module" src="chat.js"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <span class="brand-symbol" aria-hidden="true"
+            ><i></i><i></i><i></i></span
+          ><b>Olala</b><span class="brand-caption">Chat WebGPU</span>
+        </div>
+        <a id="bench-link" href="./bench.html" target="_blank" rel="noopener"
+          >Banc d’essai MoE</a
+        >
+      </header>
+      <nav class="mobile-nav" aria-label="Vues du chat">
+        <a href="#conversation">Conversation</a>
+        <a href="#model-settings">Modèle et budgets</a>
+      </nav>
+      <div class="layout">
+        <section id="conversation" class="conversation" aria-label="Conversation" tabindex="-1">
+          <div class="bar">
+            <h1>Conversation</h1>
+            <button class="quiet" id="reset" type="button" disabled>
+              Nouvelle conversation
+            </button>
+          </div>
+          <div class="stream" id="stream" role="log" aria-live="off">
+            <div id="intro">
+              <h2>Discuter avec Olala</h2>
+              <p>
+                Le modèle répond sur le GPU de cette machine. Le premier message
+                lance son chargement.
+              </p>
+              <p>
+                Par défaut, les experts du modèle sont quantifiés sur 4 bits.
+                Cette perte de précision peut dégrader la qualité des réponses
+                par rapport au modèle d’origine en BF16.
+              </p>
+              <button type="button" id="sample" class="example">
+                Quelle est la capitale de la France ?
+              </button>
+            </div>
+          </div>
+          <form id="form">
+            <label class="sr" for="input">Message</label>
+            <textarea
+              id="input"
+              rows="3"
+              placeholder="Écrire un message…"
+              required
+            ></textarea>
+            <div class="actions">
+              <span id="status" role="status">Prêt à discuter.</span>
+
+              <button id="stop" type="button" hidden>Arrêter</button
+              ><button id="send">Envoyer</button>
+            </div>
+          </form>
+        </section>
+        <aside id="model-settings" aria-label="Modèle et inférence" tabindex="-1">
+          <section class="panel model-panel" aria-labelledby="model-title">
+            <div class="panel-head">
+              <h2 id="model-title">Modèle</h2>
+              <span class="model-format">Q4</span>
+            </div>
+            <p class="model-name">Olala-v1.0-mini-7A1B</p>
+            <p class="source" id="source">Inférence WebGPU</p>
+            <p class="source-traffic" id="source-traffic"></p>
+            <button class="primary" id="preload" type="button">
+              Précharger le modèle
+            </button>
+            <p class="storage-hint" id="storage-hint">
+              Copie complète du modèle · 4,88 Go
+            </p>
+            <div id="pin-progress" class="progress-block" hidden>
+              <div>
+                <label for="pin-bar">Modèle sur l’appareil</label
+                ><b id="pin-percent"></b>
+              </div>
+              <progress id="pin-bar" max="1" value="0"></progress>
+              <small id="pin-detail"></small>
+            </div>
+            <p id="storage-message" class="storage-message" role="status"></p>
+
+            <div class="storage-line">
+              <span id="storage-label">Stocké dans ce navigateur</span
+              ><strong id="stored-size">…</strong>
+            </div>
+            <button
+              id="delete-weights"
+              class="text-action"
+              type="button"
+              disabled
+            >
+              Supprimer les poids…
+            </button>
+            <div id="delete-confirm" class="confirm" hidden>
+              <p id="delete-prompt"></p>
+              <button type="button" id="cancel-delete">Annuler</button>
+              <button type="button" id="confirm-delete" class="danger">
+                Supprimer
+              </button>
+            </div>
+          </section>
+          <section class="panel budgets" aria-labelledby="budgets-title">
+            <h2 id="budgets-title">Budgets à la demande</h2>
+            <p class="foot">
+              Réglez les caches GPU et RAM avant votre premier message. Des
+              caches plus grands gardent davantage d’experts en mémoire et
+              peuvent accélérer les réponses en évitant de les recharger.
+            </p>
+            <button type="button" id="memory-open" class="quiet" aria-haspopup="dialog" aria-controls="memory-onboarding">Calibrer la mémoire…</button>
+            <p id="memory-profile" class="foot" hidden></p>
+            <label
+              >Cache GPU (VRAM)
+              <select id="hot">
+                <option value="64">64 Mio</option>
+                <option value="128">128 Mio</option>
+                <option value="192">192 Mio</option>
+                <option value="384">384 Mio</option>
+                <option value="768">768 Mio</option>
+                <option value="1536">1,5 Gio</option>
+                <option value="3072">3 Gio</option>
+                <option value="4096">4 Gio</option>
+              </select>
+            </label>
+            <label
+              >Cache RAM
+              <select id="warm">
+                <option value="128">128 Mio</option>
+                <option value="256">256 Mio</option>
+                <option value="384">384 Mio</option>
+                <option value="768">768 Mio</option>
+                <option value="1536">1,5 Gio</option>
+                <option value="3072">3 Gio</option>
+                <option value="4096">4 Gio</option>
+                <option value="6144">6 Gio</option>
+              </select>
+            </label>
+          </section>
+          <section class="panel loading-panel" aria-labelledby="loading-title">
+            <h2 id="loading-title">Chargement</h2>
+            <div class="progress-block">
+              <div>
+                <label for="load-bar" id="load-phase"
+                  >Préparation du moteur</label
+                ><b id="load-percent">0 %</b>
+              </div>
+              <progress id="load-bar" max="1" value="0"></progress>
+              <small id="load-detail">En attente du premier message</small>
+            </div>
+            <dl class="transfer">
+              <dt
+                title="Données HTTP lues par le navigateur, après décompression éventuelle, depuis l’ouverture de cet onglet."
+              >
+                Reçu du réseau · session
+              </dt>
+              <dd id="received-size">0 o</dd>
+
+              <dt id="disk-read-label">Lu sur l’appareil</dt>
+              <dd id="disk-read-size">0 o</dd>
+            </dl>
+          </section>
+          <section class="panel session" aria-labelledby="run-title">
+            <h2 id="run-title">Inférence</h2>
+            <section class="memory" aria-label="Utilisation de la mémoire">
+              <div class="memory-row">
+                <label for="gpu-meter" id="gpu-meter-label"
+                  >Cache GPU des experts</label
+                >
+                <span id="gpu-percent"></span>
+                <meter id="gpu-meter" min="0" max="1" value="0" hidden></meter>
+                <small id="gpu-values">Mesure en cours…</small>
+              </div>
+              <p class="memory-note" id="gpu-allocation"></p>
+              <p class="memory-note" id="kv-allocation" hidden></p>
+              <div class="memory-row">
+                <label for="ram-meter">Cache RAM des experts</label>
+                <span id="ram-percent"></span>
+                <meter id="ram-meter" min="0" max="1" value="0" hidden></meter>
+                <small id="ram-values">Mesure en cours…</small>
+              </div>
+              <p class="memory-note" id="embedding-allocation" hidden></p>
+              <p class="memory-note" id="packing-allocation" hidden></p>
+            </section>
+            <dl>
+              <dt>Adaptateur</dt>
+              <dd id="adapter">—</dd>
+              <dt>Contexte utilisé</dt>
+              <dd id="context">0 / 32 768</dd>
+              <dt>Préfixe réutilisé</dt>
+              <dd id="prefix">—</dd>
+              <dt>Cache de préfixes utilisé</dt>
+              <dd id="prefix-size">0 Mio</dd>
+              <dt>Préparation du modèle</dt>
+              <dd id="init-time">—</dd>
+              <dt title="À partir du début de la lecture du prompt">
+                Premier token après préparation
+              </dt>
+              <dd id="ttft">—</dd>
+              <dt>Décodage</dt>
+              <dd id="rate">—</dd>
+            </dl>
+          </section>
+          <details class="panel">
+            <summary>Activité des experts</summary>
+            <p class="source" id="cache-state"></p>
+            <div class="tier">
+              <span>GPU</span><strong id="gpu">0</strong
+              ><small id="gpu-size"></small>
+            </div>
+            <div class="tier">
+              <span>RAM</span><strong id="ram">0</strong
+              ><small id="ram-size"></small>
+            </div>
+            <div class="tier">
+              <span id="cold-tier">Disque / réseau</span><strong id="net">0</strong
+              ><small id="wire">0 Mio depuis le réseau</small>
+            </div>
+            <p class="foot" id="origin-counts" hidden></p>
+            <p class="foot" id="counts-note">
+              Accès par expert distinct dans chaque lot du tour en cours.
+            </p>
+          </details>
+          <details class="panel options">
+            <summary>Paramètres</summary>
+            <label>
+              Source des poids Q4
+              <select id="weight-source">
+                <option value="auto" selected>Automatique</option>
+                <option value="both">Hugging Face et OVH</option>
+                <option value="hf">Hugging Face</option>
+                <option value="ovh">OVHcloud S3</option>
+              </select>
+            </label>
+            <h3>Génération</h3>
+
+            <label
+              >Réponse maximale
+              <select id="limit">
+                <option value="auto" selected>Sans limite de sortie</option>
+                <option value="16">16 tokens</option>
+                <option value="64">64 tokens</option>
+                <option value="128">128 tokens</option>
+                <option value="512">512 tokens</option>
+                <option value="2048">2 048 tokens</option>
+                <option value="8192">8 192 tokens</option>
+              </select>
+            </label>
+            <p class="foot">
+              Le contexte est partagé entre l’historique, le message et la
+              réponse.
+            </p>
+            <h3>Experts et mémoire</h3>
+            <label>
+              Poids fixes
+              <select id="fixed-weights">
+                <option value="auto" selected>Automatique</option>
+                <option value="paged">Couche par couche</option>
+                <option value="resident">Conserver sur le GPU</option>
+              </select>
+            </label>
+            <p class="foot">
+              En automatique, le téléphone lit les poids couche par couche et
+              l’ordinateur les conserve sur le GPU. La lecture couche par couche
+              économise la mémoire et ralentit la génération.
+            </p>
+            <label
+              >Experts<select id="precision">
+                <option value="q4">Q4 publié</option>
+                <option value="mixed">Profil mixte Q4/Q8</option>
+              </select></label
+            >
+            <label
+              >Mode de cache
+              <select id="cache-mode">
+                <option value="auto" selected>Automatique</option>
+                <option value="resident">Tout sur le GPU</option>
+                <option value="tiered">GPU → RAM → disque → réseau</option>
+              </select>
+            </label>
+
+            <label
+              >Cache de préfixes
+              <select id="prefix-budget">
+                <option value="0">Désactivé</option>
+                <option value="64">64 Mio</option>
+                <option value="256">256 Mio</option>
+                <option value="512" selected>512 Mio</option>
+                <option value="1024">1 Gio</option>
+                <option value="2048">2 Gio</option>
+                <option value="4096">4 Gio</option>
+              </select>
+            </label>
+            <label>Cache KV de l’attention
+              <select id="kv-format">
+                <option value="fp32" selected>FP32 · 84 Kio/token</option>
+                <option value="fp8">FP8 E4M3FN · 21,33 Kio/token</option>
+              </select>
+            </label>
+            <p class="foot">Le FP8 réduit la mémoire du contexte. Sa précision plus faible peut modifier les réponses.</p>
+          </details>
+        </aside>
+      </div>
+    </main>
+    <dialog id="memory-onboarding" aria-labelledby="memory-title" aria-describedby="memory-description">
+      <div class="calibration-body">
+        <div class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i></div>
+        <h2 id="memory-title" tabindex="-1">Calibrer la mémoire</h2>
+        <p id="memory-description">Olala teste la RAM seule, la mémoire GPU seule, puis les deux ensemble. À chaque palier, l’onglet écrit et relit les données et mesure sa réactivité.</p>
+        <section id="memory-target" aria-labelledby="memory-target-title" hidden>
+          <h3 id="memory-target-title">Cible pour garder le modèle complet en mémoire</h3>
+          <p id="memory-target-capacity"></p>
+          <p id="memory-target-details" class="foot"></p>
+        </section>
+        <div id="memory-plan">
+          <label class="calibration-option">
+            <input id="memory-extended" type="checkbox" />
+            Choisir mes plafonds de test
+          </label>
+          <div id="memory-limits" hidden>
+            <div class="calibration-limits">
+              <label for="memory-ram-limit">Plafond RAM (Mio)
+                <input type="number" id="memory-ram-limit" inputmode="numeric" min="1" step="1" />
+              </label>
+              <label for="memory-gpu-limit">Plafond GPU (Mio)
+                <input type="number" id="memory-gpu-limit" inputmode="numeric" min="0" step="1" aria-describedby="memory-gpu-limit-note" />
+              </label>
+            </div>
+            <p id="memory-gpu-limit-note" class="foot">Un plafond GPU de 0 teste uniquement la RAM.</p>
+          </div>
+          <p class="foot" id="memory-ceiling"></p>
+          <p class="calibration-note">Gardez cet onglet au premier plan. Le dernier palier stable est enregistré sur cet appareil pour rester disponible si le navigateur ferme l’onglet.</p>
+          <p class="foot" id="memory-session-hint" hidden>Les messages seront conservés. La mesure libérera la mémoire du modèle et le prochain message rechargera la conversation.</p>
+        </div>
+        <div id="memory-stage" class="progress-block" hidden>
+          <label for="memory-progress" id="memory-stage-label"><span id="memory-phase-label" aria-live="polite"></span><span id="memory-step-label">Préparation de la mesure</span></label>
+          <progress id="memory-progress"></progress>
+        </div>
+        <section id="memory-phases" aria-labelledby="memory-phases-title" hidden>
+          <h3 id="memory-phases-title">Paliers validés</h3>
+          <dl class="calibration-phases">
+            <div><dt>RAM seule</dt><dd id="memory-phase-ram">—</dd></div>
+            <div><dt>GPU seul</dt><dd id="memory-phase-gpu">—</dd></div>
+            <div><dt>RAM et GPU ensemble</dt><dd id="memory-phase-combined">—</dd></div>
+          </dl>
+        </section>
+        <div id="memory-values" hidden>
+          <p id="memory-values-title"></p>
+          <dl class="calibration-readings">
+            <div><dt>RAM</dt><dd id="memory-ram">—</dd></div>
+            <div><dt>Mémoire GPU</dt><dd id="memory-gpu">—</dd></div>
+          </dl>
+        </div>
+        <p id="memory-status" class="calibration-status" role="status" aria-live="polite"></p>
+        <p id="memory-measures" class="foot" hidden></p>
+        <p id="memory-apply-hint" class="calibration-note" hidden></p>
+        <div id="memory-manage" hidden>
+          <button id="memory-retest" class="text-action" type="button">Nouvelle mesure</button>
+          <button id="memory-reset" class="text-action" type="button">Effacer la mesure</button>
+        </div>
+      </div>
+      <div class="calibration-actions">
+        <button id="memory-start" class="primary" type="button">Démarrer la mesure</button>
+        <button id="memory-stop" type="button" hidden>Arrêter la mesure</button>
+        <button id="memory-apply" class="primary" type="button" hidden>Appliquer au chat</button>
+        <button id="memory-skip" type="button">Continuer avec les réglages actuels</button>
+      </div>
+    </dialog>
+  </body>
+</html>

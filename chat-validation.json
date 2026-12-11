@@ -1,0 +1,131 @@
+{
+  "adapter": "Intel Xe-LPG (Meteor Lake), Vulkan",
+  "browser": "Chromium 156.0.8078.79",
+  "turns": [
+    {
+      "question": "Quelle est la capitale de la France ? Réponds en un mot.",
+      "answer": "Paris",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 0,
+      "stats": {
+        "gpu": 691,
+        "ram": 484,
+        "net": 6310,
+        "bytes": 2326118400,
+        "httpMs": 8787.899999856949,
+        "q8": 0
+      },
+      "ttftMs": 32254.799999952316,
+      "totalMs": 33060.700000047684,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4"
+    },
+    {
+      "question": "Dans quel pays se trouve cette ville ? Réponds par une phrase courte.",
+      "answer": "La France est le pays où se trouve Paris.",
+      "tokens": 10,
+      "promptTokens": 91,
+      "reusedTokens": 57,
+      "stats": {
+        "gpu": 1390,
+        "ram": 948,
+        "net": 4271,
+        "bytes": 1574461440,
+        "httpMs": 6581.900000333786,
+        "q8": 0
+      },
+      "ttftMs": 15275.699999928474,
+      "totalMs": 23416.799999952316,
+      "decodeTokensPerSecond": 1.2325896708905084,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4"
+    }
+  ],
+  "mixedAfterCancel": {
+    "question": "Combien font 2 + 2 ? Réponds avec un chiffre.",
+    "answer": "4",
+    "tokens": 1,
+    "promptTokens": 56,
+    "stats": {
+      "gpu": 26,
+      "ram": 20,
+      "net": 8785,
+      "bytes": 3240308736,
+      "httpMs": 7613.399999499321,
+      "q8": 7
+    },
+    "ttftMs": 17872.100000023842,
+    "totalMs": 18681.400000095367,
+    "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+    "source": "Miroir HTTP local",
+    "precision": "mixed"
+  },
+  "calibrationLayer": 0,
+  "calibrationSeed": 42,
+  "calibrationExperts": [
+    {
+      "expert": 3,
+      "q4RelativeL2": 0.04506440833210945,
+      "q8RelativeL2": 0.0010563632240518928
+    },
+    {
+      "expert": 66,
+      "q4RelativeL2": 0.040135886520147324,
+      "q8RelativeL2": 0.0011093798093497753
+    },
+    {
+      "expert": 107,
+      "q4RelativeL2": 0.04223603382706642,
+      "q8RelativeL2": 0.0007859660545364022
+    },
+    {
+      "expert": 184,
+      "q4RelativeL2": 0.05133324861526489,
+      "q8RelativeL2": 0.0014028297737240791
+    }
+  ],
+  "referenceCheck": {
+    "inputIds": [
+      151643,
+      151644
+    ],
+    "vocabulary": 151936,
+    "gpuTop1": 267,
+    "cpuTop1": 267,
+    "relativeL2": 8.12583039078163e-06
+  },
+  "remoteRead": {
+    "layer": 0,
+    "expert": 184,
+    "bytes": 368640,
+    "sha256": "fd64f2666ca57a99fdf0ac93f0896226ff5d5ea5786ebc6c7e066be67a236e18",
+    "identicalToMirror": true
+  },
+  "contextTokens": 512,
+  "prefillBatch": 24,
+  "cacheMiB": {
+    "gpu": 192,
+    "ram": 384
+  },
+  "timing": "Single measured Q4 conversation on the local HTTP mirror. TTFT excludes fixed-weight initialization. Decode rate uses displayed tokens after the first, excluding EOS.",
+  "remoteBatch": {
+    "layer": 0,
+    "experts": [
+      184,
+      3,
+      217,
+      107,
+      66,
+      103
+    ],
+    "bytes": 2211840,
+    "sha256": "8a68e64f4daa8e29293a54556faae353a3ab4ddb61149ac160c073751f0d4d2d",
+    "identicalToMirror": true,
+    "remoteSeconds": 33.18305341002997,
+    "mirrorSeconds": 0.016199024976231158
+  }
+}

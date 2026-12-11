@@ -1,0 +1,113 @@
+{
+  "model": "OVHaiLLM/Olala-v1.0-mini-7A1B",
+  "layer": 0,
+  "seed": 42,
+  "adapter": "intel",
+  "baseRevision": "b40f8165ee2254c18601220e19842600c6d91794",
+  "mlxRevision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+  "fixedPrecision": "source BF16/F32, calcul FP32",
+  "routedPrecision": "MLX q4e8, groupe 32",
+  "expertIds": [
+    184,
+    3,
+    217,
+    107,
+    66,
+    103
+  ],
+  "routeWeights": [
+    0.41597241163253784,
+    0.3678372800350189,
+    0.4163009226322174,
+    0.4166301488876343,
+    0.41662731766700745,
+    0.41663190722465515
+  ],
+  "hotBytes": 2654208,
+  "quality": {
+    "blockRelativeL2": 0.03343145580058859,
+    "experts": [
+      {
+        "id": 184,
+        "relativeL2": 0.05133254996382542
+      },
+      {
+        "id": 3,
+        "relativeL2": 0.0450641678999603
+      },
+      {
+        "id": 217,
+        "relativeL2": 0.03672422121957866
+      },
+      {
+        "id": 107,
+        "relativeL2": 0.042236240127212804
+      },
+      {
+        "id": 66,
+        "relativeL2": 0.04013494360823891
+      },
+      {
+        "id": 103,
+        "relativeL2": 0.016483696202343544
+      }
+    ]
+  },
+  "fixedTransferBytes": 13370368,
+  "runs": [
+    {
+      "hits": {
+        "gpu": 0,
+        "ram": 0,
+        "net": 6,
+        "bytes": 2211840
+      },
+      "networkMs": 42788.89999997616,
+      "wallMs": 42833.799999952316,
+      "gpuMs": 4.718592,
+      "source": "Réseau",
+      "relativeL2": 7.582748270362967e-08
+    },
+    {
+      "hits": {
+        "gpu": 0,
+        "ram": 6,
+        "net": 0,
+        "bytes": 0
+      },
+      "networkMs": 0,
+      "wallMs": 24.5,
+      "gpuMs": 3.2768,
+      "source": "RAM",
+      "relativeL2": 7.582748270362967e-08
+    },
+    {
+      "hits": {
+        "gpu": 6,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0
+      },
+      "networkMs": 0,
+      "wallMs": 10.399999976158142,
+      "gpuMs": 3.342336,
+      "source": "GPU",
+      "relativeL2": 7.582748270362967e-08
+    }
+  ],
+  "dateUTC": "2026-11-20T13:42:10.351Z",
+  "environment": {
+    "browser": "Chromium 156.0.8078.79",
+    "gpu": "Intel Graphics (MTL), 8086:7d45",
+    "architecture": "xe-lpg",
+    "driver": "Mesa 25.0.7",
+    "fallbackAdapter": false,
+    "graphicsFlags": [
+      "--ozone-platform=x11",
+      "--enable-features=Vulkan",
+      "--use-angle=vulkan"
+    ],
+    "weightTransport": "Hugging Face via local HTTP Range relay",
+    "measurementCountPerTier": 1
+  }
+}

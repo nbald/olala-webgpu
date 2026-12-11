@@ -1,0 +1,1307 @@
+{
+  "date": "2026-11-20",
+  "modelRevision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+  "method": {
+    "reads": "Warm in-browser paths for six 8 MiB tiles of cached quantized weights. IndexedDB uses the production Blob range reader; OPFS fills a reusable typed array via a dedicated worker sync access handle. Both arms run in that worker. Four alternating passes. Each pair uses the same requests. Complete tiles checked by SHA-256 outside the timed region.",
+    "units": "Mio/s (MiB/s), median of four rates. Logical data delivered into a CPU buffer, including browser storage overhead. No GPU transfer in the isolated read benchmark.",
+    "chat": "Full web chat using paged fixed weights. On the Pixel the OPFS prototype read the complete checkpoint in its original byte order. The desktop chat used the ranges needed for this prompt in separate tmpfs browser profiles. Reported generation timings exclude this one-time pack preparation. Output token IDs and inferred token counts are recorded per arm."
+  },
+  "prototype": "A/B with the same published inference engine. An OPFS read worker was injected for the experimental arm; the release adds packet reads, sharding and durable coverage.",
+  "desktop": {
+    "machine": "ThinkPad X1 Carbon Gen 12",
+    "browser": "Chromium 156.0.8078.79 (Linux)",
+    "storage": "NVMe, ext4, isolated profile",
+    "reads": {
+      "sampleBytes": 50331648,
+      "tiles": [
+        2,
+        115,
+        225,
+        341,
+        452,
+        575
+      ],
+      "cloneMs": 192.30000007152557,
+      "verifyMs": 370.5,
+      "summary": [
+        {
+          "size": 4096,
+          "count": 64,
+          "idbMiBs": 1.5724177075652563,
+          "opfsMiBs": 625.0000372529053,
+          "ratio": 397.47710436348376
+        },
+        {
+          "size": 368640,
+          "count": 40,
+          "idbMiBs": 75.79517400598299,
+          "opfsMiBs": 4194.078912540569,
+          "ratio": 55.33437936575624
+        },
+        {
+          "size": 8388608,
+          "count": 6,
+          "idbMiBs": 334.4838131585657,
+          "opfsMiBs": 4288.791388940583,
+          "ratio": 12.822119397770184
+        }
+      ],
+      "rounds": [
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 201.79999995231628,
+          "MiBs": 1.2388503471708274
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.3999999761581421,
+          "MiBs": 625.0000372529053
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 4.200000047683716,
+          "MiBs": 3348.21424770112
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 243.10000002384186,
+          "MiBs": 57.846565193833115
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 146.10000002384186,
+          "MiBs": 328.5420944022378
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 13.699999928474426,
+          "MiBs": 3503.6496533285076
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.3999999761581421,
+          "MiBs": 625.0000372529053
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 199.39999997615814,
+          "MiBs": 1.2537612840014645
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 192.10000002384186,
+          "MiBs": 73.20406037613056
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 3.8000000715255737,
+          "MiBs": 3700.6578250811385
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 11.5,
+          "MiBs": 4173.913043478261
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 159.89999997615814,
+          "MiBs": 300.1876173055474
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 132.19999992847443,
+          "MiBs": 1.8910741311290482
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.3999999761581421,
+          "MiBs": 625.0000372529053
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 2.8000000715255737,
+          "MiBs": 5022.321300276995
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 179.39999997615814,
+          "MiBs": 78.38628763583542
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 140.69999992847443,
+          "MiBs": 341.1513861009314
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 10.899999976158142,
+          "MiBs": 4403.669734402905
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.20000004768371582,
+          "MiBs": 1249.999701976847
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 120.10000002384186,
+          "MiBs": 2.0815986673636204
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 153.5,
+          "MiBs": 91.61237785016287
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 3,
+          "MiBs": 4687.5
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 10,
+          "MiBs": 4800
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 141,
+          "MiBs": 340.4255319148936
+        }
+      ]
+    },
+    "readsLongerControl": {
+      "sampleBytes": 50331648,
+      "tiles": [
+        2,
+        115,
+        225,
+        341,
+        452,
+        575
+      ],
+      "cloneMs": 186.39999997615814,
+      "verifyMs": 333.60000002384186,
+      "summary": [
+        {
+          "size": 4096,
+          "count": 1024,
+          "idbMiBs": 1.9560881010366247,
+          "opfsMiBs": 1424.9999906867743,
+          "ratio": 728.4947901536739
+        },
+        {
+          "size": 368640,
+          "count": 120,
+          "idbMiBs": 86.71698225175524,
+          "opfsMiBs": 5599.782473870922,
+          "ratio": 64.5753845263403
+        },
+        {
+          "size": 8388608,
+          "count": 18,
+          "idbMiBs": 346.7445559282402,
+          "opfsMiBs": 5368.508754281846,
+          "ratio": 15.48260430480378
+        }
+      ],
+      "rounds": [
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 4096,
+          "count": 1024,
+          "ms": 2203.7000000476837,
+          "MiBs": 1.8151291010180368
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 4096,
+          "count": 1024,
+          "ms": 3.399999976158142,
+          "MiBs": 1176.470596485072
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 368640,
+          "count": 120,
+          "ms": 7.199999928474426,
+          "MiBs": 5859.375058207662
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 368640,
+          "count": 120,
+          "ms": 450.60000002384186,
+          "MiBs": 93.62516643978651
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 8388608,
+          "count": 18,
+          "ms": 411.90000009536743,
+          "MiBs": 349.5994172533615
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 18,
+          "ms": 25.40000009536743,
+          "MiBs": 5669.291317296624
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 4096,
+          "count": 1024,
+          "ms": 2.5,
+          "MiBs": 1600
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 4096,
+          "count": 1024,
+          "ms": 2027.3999999761581,
+          "MiBs": 1.9729703068200846
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 368640,
+          "count": 120,
+          "ms": 493.7000000476837,
+          "MiBs": 85.45169130225916
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 368640,
+          "count": 120,
+          "ms": 7.899999976158142,
+          "MiBs": 5340.189889534184
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 18,
+          "ms": 27.699999928474426,
+          "MiBs": 5198.555970102155
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 8388608,
+          "count": 18,
+          "ms": 417.2000000476837,
+          "MiBs": 345.15819746774105
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 4096,
+          "count": 1024,
+          "ms": 1947,
+          "MiBs": 2.054442732408834
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 4096,
+          "count": 1024,
+          "ms": 3.200000047683716,
+          "MiBs": 1249.9999813735487
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 368640,
+          "count": 120,
+          "ms": 6.699999928474426,
+          "MiBs": 6296.641858264316
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 368640,
+          "count": 120,
+          "ms": 479.5,
+          "MiBs": 87.9822732012513
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 8388608,
+          "count": 18,
+          "ms": 413.39999997615814,
+          "MiBs": 348.33091438873936
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 18,
+          "ms": 29.399999976158142,
+          "MiBs": 4897.959187645457
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 4096,
+          "count": 1024,
+          "ms": 2.5,
+          "MiBs": 1600
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 4096,
+          "count": 1024,
+          "ms": 2062.6999999284744,
+          "MiBs": 1.9392058952531648
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 368640,
+          "count": 120,
+          "ms": 539.3000000715256,
+          "MiBs": 78.22640458817877
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 368640,
+          "count": 120,
+          "ms": 9.200000047683716,
+          "MiBs": 4585.597802319746
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 18,
+          "ms": 26,
+          "MiBs": 5538.461538461538
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 8388608,
+          "count": 18,
+          "ms": 455.09999990463257,
+          "MiBs": 316.4139750168657
+        }
+      ]
+    },
+    "chat": {
+      "volume": "/dev/shm",
+      "run": {
+        "idb": {
+          "arm": "idb",
+          "phase": "done",
+          "tokenIds": [
+            81581,
+            753,
+            12255,
+            43729
+          ],
+          "settings": {
+            "hot": "64",
+            "warm": "128",
+            "prefix-budget": "64",
+            "precision": "q4",
+            "kv-format": "fp32",
+            "cache-mode": "tiered",
+            "limit": "4",
+            "fixed-weights": "auto"
+          },
+          "promptTokenIds": [
+            151643,
+            151644,
+            8948,
+            151646,
+            62295,
+            151654,
+            2610,
+            525,
+            11959,
+            6053,
+            11,
+            264,
+            10950,
+            15235,
+            17847,
+            624,
+            25139,
+            287,
+            5041,
+            25,
+            8386,
+            151647,
+            151645,
+            151644,
+            872,
+            151646,
+            1318,
+            151654,
+            81581,
+            151647,
+            151645,
+            151644,
+            77091,
+            151646,
+            34484,
+            151654,
+            151647,
+            151646,
+            11822,
+            151654
+          ],
+          "run": {
+            "question": "Bonjour",
+            "answer": "Bonjour ! Comment puis",
+            "tokens": 4,
+            "promptTokens": 40,
+            "reusedTokens": 0,
+            "prefixSource": "none",
+            "contextLimit": 32768,
+            "maxOutputTokens": 4,
+            "prefixCacheBytes": 55748928,
+            "stats": {
+              "gpu": 754,
+              "ram": 517,
+              "net": 6814,
+              "bytes": 2511912960,
+              "httpMs": 105158.80000078678,
+              "q8": 0,
+              "originHits": 44080,
+              "originMisses": 0
+            },
+            "stopReason": "limit",
+            "initializationMs": 2200.0999999046326,
+            "ttftMs": 205461.30000007153,
+            "totalMs": 248091.60000002384,
+            "totalWithPreparationMs": 250291.69999992847,
+            "decodeTokensPerSecond": 0.07037380217924208,
+            "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+            "source": "Hugging Face / OVHcloud S3 direct",
+            "precision": "q4",
+            "cacheMode": "tiered",
+            "kvFormat": "fp32",
+            "pagedWeights": true,
+            "residentBytes": 0
+          },
+          "userTtftMs": 207661.39999997616,
+          "elapsedMs": 250297,
+          "phaseText": "Limite de réponse atteinte.",
+          "logicalDisk": "17,41 Go",
+          "wire": "0 Mio depuis le réseau",
+          "gpu": "63,3 Mio résidents",
+          "ram": "126,6 Mio résidents",
+          "hardware": "intel · xe-lpg"
+        },
+        "opfs": {
+          "arm": "opfs",
+          "phase": "done",
+          "tokenIds": [
+            81581,
+            753,
+            12255,
+            43729
+          ],
+          "settings": {
+            "hot": "64",
+            "warm": "128",
+            "prefix-budget": "64",
+            "precision": "q4",
+            "kv-format": "fp32",
+            "cache-mode": "tiered",
+            "limit": "4",
+            "fixed-weights": "auto"
+          },
+          "promptTokenIds": [
+            151643,
+            151644,
+            8948,
+            151646,
+            62295,
+            151654,
+            2610,
+            525,
+            11959,
+            6053,
+            11,
+            264,
+            10950,
+            15235,
+            17847,
+            624,
+            25139,
+            287,
+            5041,
+            25,
+            8386,
+            151647,
+            151645,
+            151644,
+            872,
+            151646,
+            1318,
+            151654,
+            81581,
+            151647,
+            151645,
+            151644,
+            77091,
+            151646,
+            34484,
+            151654,
+            151647,
+            151646,
+            11822,
+            151654
+          ],
+          "run": {
+            "question": "Bonjour",
+            "answer": "Bonjour ! Comment puis",
+            "tokens": 4,
+            "promptTokens": 40,
+            "reusedTokens": 0,
+            "prefixSource": "none",
+            "contextLimit": 32768,
+            "maxOutputTokens": 4,
+            "prefixCacheBytes": 55748928,
+            "stats": {
+              "gpu": 754,
+              "ram": 517,
+              "net": 6814,
+              "bytes": 2511912960,
+              "httpMs": 12501.499999284744,
+              "q8": 0,
+              "originHits": 44080,
+              "originMisses": 0
+            },
+            "stopReason": "limit",
+            "initializationMs": 1994.6000000238419,
+            "ttftMs": 43299.89999997616,
+            "totalMs": 54563.10000002384,
+            "totalWithPreparationMs": 56557.700000047684,
+            "decodeTokensPerSecond": 0.2663706992230855,
+            "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+            "source": "Hugging Face / OVHcloud S3 direct",
+            "precision": "q4",
+            "cacheMode": "tiered",
+            "kvFormat": "fp32",
+            "pagedWeights": true,
+            "residentBytes": 0
+          },
+          "userTtftMs": 45294.5,
+          "elapsedMs": 56561.699999928474,
+          "phaseText": "Limite de réponse atteinte.",
+          "logicalDisk": "17,4 Go",
+          "wire": "0 Mio depuis le réseau",
+          "gpu": "63,3 Mio résidents",
+          "ram": "126,6 Mio résidents",
+          "storage": {
+            "pack": "olala-opfs-bench-dd8279a0-18a2-4198-bb07-244a2b200501",
+            "mode": "strict",
+            "hits": 44113,
+            "hitBytes": 17417659679,
+            "misses": 0,
+            "missBytes": 0,
+            "cloneBytes": 0,
+            "targetBytes": 0,
+            "pending": 0
+          },
+          "hardware": "intel · xe-lpg"
+        }
+      }
+    },
+    "releasedEngine": {
+      "inference": {
+        "arm": "opfs",
+        "phase": "done",
+        "tokenIds": [
+          81581,
+          753,
+          12255,
+          43729
+        ],
+        "settings": {
+          "hot": "64",
+          "warm": "128",
+          "prefix-budget": "64",
+          "precision": "q4",
+          "kv-format": "fp32",
+          "cache-mode": "tiered",
+          "limit": "4",
+          "fixed-weights": "auto"
+        },
+        "promptTokenIds": [
+          151643,
+          151644,
+          8948,
+          151646,
+          62295,
+          151654,
+          2610,
+          525,
+          11959,
+          6053,
+          11,
+          264,
+          10950,
+          15235,
+          17847,
+          624,
+          25139,
+          287,
+          5041,
+          25,
+          8386,
+          151647,
+          151645,
+          151644,
+          872,
+          151646,
+          1318,
+          151654,
+          81581,
+          151647,
+          151645,
+          151644,
+          77091,
+          151646,
+          34484,
+          151654,
+          151647,
+          151646,
+          11822,
+          151654
+        ],
+        "run": {
+          "question": "Bonjour",
+          "answer": "Bonjour ! Comment puis",
+          "tokens": 4,
+          "promptTokens": 40,
+          "reusedTokens": 0,
+          "prefixSource": "none",
+          "contextLimit": 32768,
+          "maxOutputTokens": 4,
+          "prefixCacheBytes": 55748928,
+          "stats": {
+            "gpu": 754,
+            "ram": 517,
+            "net": 6814,
+            "bytes": 2511912960,
+            "httpMs": 11480.000001072884,
+            "q8": 0,
+            "originHits": 1084,
+            "originMisses": 0
+          },
+          "stopReason": "limit",
+          "initializationMs": 1824.5999999046326,
+          "ttftMs": 40091.800000071526,
+          "totalMs": 50236.10000002384,
+          "totalWithPreparationMs": 52060.699999928474,
+          "decodeTokensPerSecond": 0.2957559027948933,
+          "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+          "source": "Hugging Face / OVHcloud S3 direct",
+          "precision": "q4",
+          "cacheMode": "tiered",
+          "kvFormat": "fp32",
+          "pagedWeights": true,
+          "residentBytes": 0
+        },
+        "userTtftMs": 41916.39999997616,
+        "elapsedMs": 52065.89999997616,
+        "phaseText": "Limite de réponse atteinte.",
+        "logicalDisk": "17,12 Go",
+        "wire": "0 Mio depuis le réseau",
+        "gpu": "63,3 Mio résidents",
+        "ram": "126,6 Mio résidents",
+        "storage": {
+          "pinnedBytes": 4880110775,
+          "availableBytes": 4880110775,
+          "totalBytes": 4880110775,
+          "complete": true,
+          "cachedBytes": 0,
+          "storedBytes": 4880110775,
+          "backend": "opfs",
+          "legacyBytes": 0,
+          "storageWarning": "",
+          "preloadMs": 78.5
+        },
+        "hardware": "intel · xe-lpg"
+      },
+      "storage": "tmpfs",
+      "fixture": "Full local Q4 model preloaded using production DirectModel.pin, page reloaded, all weight network access blocked during inference. Timed from submission to generation.",
+      "secondTurnAfterIdle": {
+        "question": "Et toi ?",
+        "answer": "Je suis Olala",
+        "tokens": 4,
+        "promptTokens": 65,
+        "reusedTokens": 43,
+        "prefixSource": "live",
+        "contextLimit": 32768,
+        "maxOutputTokens": 4,
+        "prefixCacheBytes": 57899328,
+        "stats": {
+          "gpu": 658,
+          "ram": 500,
+          "net": 3615,
+          "bytes": 1332633600,
+          "httpMs": 6637.899999856949,
+          "q8": 0,
+          "originHits": 724,
+          "originMisses": 0
+        },
+        "stopReason": "limit",
+        "initializationMs": 3.399999976158142,
+        "ttftMs": 21915,
+        "totalMs": 31831.100000023842,
+        "totalWithPreparationMs": 31834.5,
+        "decodeTokensPerSecond": 0.30254744952281815,
+        "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+        "source": "Hugging Face / OVHcloud S3 direct",
+        "precision": "q4",
+        "cacheMode": "tiered",
+        "kvFormat": "fp32",
+        "pagedWeights": true,
+        "residentBytes": 0
+      }
+    }
+  },
+  "phone": {
+    "machine": "Pixel 8 Pro",
+    "browser": "Brave 1.99.57 (Chromium 157.0.8103.79)",
+    "reads": {
+      "sampleBytes": 50331648,
+      "tiles": [
+        1,
+        117,
+        232,
+        348,
+        463,
+        579
+      ],
+      "cloneMs": 487.80000000074506,
+      "verifyMs": 548.0999999977648,
+      "summary": [
+        {
+          "size": 4096,
+          "count": 64,
+          "idbMiBs": 0.17460069150510152,
+          "opfsMiBs": 354.16666492043686,
+          "ratio": 2028.437928094281
+        },
+        {
+          "size": 368640,
+          "count": 40,
+          "idbMiBs": 13.543118975616967,
+          "opfsMiBs": 608.9698913093455,
+          "ratio": 44.9652618725225
+        },
+        {
+          "size": 8388608,
+          "count": 6,
+          "idbMiBs": 250.45921876373131,
+          "opfsMiBs": 1512.4449208021417,
+          "ratio": 6.038687369015929
+        }
+      ],
+      "rounds": [
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 1213.300000000745,
+          "MiBs": 0.20604961674758632
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 3,
+          "MiBs": 83.33333333333333
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 17.099999997764826,
+          "MiBs": 822.368421160125
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 1015,
+          "MiBs": 13.854679802955665
+        },
+        {
+          "pass": 0,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 223.69999999925494,
+          "MiBs": 214.57308895914113
+        },
+        {
+          "pass": 0,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 17.700000002980232,
+          "MiBs": 2711.8644063230518
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.3999999985098839,
+          "MiBs": 625.0000023283064
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 1457.300000000745,
+          "MiBs": 0.17155012694700622
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 1084.199999999255,
+          "MiBs": 12.970392916444995
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 25.5,
+          "MiBs": 551.4705882352941
+        },
+        {
+          "pass": 1,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 46.399999998509884,
+          "MiBs": 1034.4827586539116
+        },
+        {
+          "pass": 1,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 186.39999999850988,
+          "MiBs": 257.5107296157925
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 1435.8999999985099,
+          "MiBs": 0.17410683195226648
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 3,
+          "MiBs": 83.33333333333333
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 21.099999997764826,
+          "MiBs": 666.4691943833969
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 918.2000000029802,
+          "MiBs": 15.315290786271353
+        },
+        {
+          "pass": 2,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 197.19999999925494,
+          "MiBs": 243.40770791167014
+        },
+        {
+          "pass": 2,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 31.100000001490116,
+          "MiBs": 1543.408360054667
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 4096,
+          "count": 64,
+          "ms": 0.4000000022351742,
+          "MiBs": 624.9999965075403
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 4096,
+          "count": 64,
+          "ms": 1427.7999999970198,
+          "MiBs": 0.17509455105793656
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 368640,
+          "count": 40,
+          "ms": 1062.800000000745,
+          "MiBs": 13.231558148278266
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 368640,
+          "count": 40,
+          "ms": 28.5,
+          "MiBs": 493.42105263157896
+        },
+        {
+          "pass": 3,
+          "source": "opfs",
+          "size": 8388608,
+          "count": 6,
+          "ms": 32.399999998509884,
+          "MiBs": 1481.4814815496165
+        },
+        {
+          "pass": 3,
+          "source": "idb",
+          "size": 8388608,
+          "count": 6,
+          "ms": 168,
+          "MiBs": 285.7142857142857
+        }
+      ]
+    },
+    "chat": {
+      "idb": {
+        "arm": "idb",
+        "phase": "done",
+        "tokenIds": [
+          81581,
+          753,
+          12255,
+          43729
+        ],
+        "settings": {
+          "hot": "64",
+          "warm": "128",
+          "prefix-budget": "64",
+          "precision": "q4",
+          "kv-format": "fp32",
+          "cache-mode": "tiered",
+          "limit": "4",
+          "fixed-weights": "auto"
+        },
+        "promptTokenIds": [
+          151643,
+          151644,
+          8948,
+          151646,
+          62295,
+          151654,
+          2610,
+          525,
+          11959,
+          6053,
+          11,
+          264,
+          10950,
+          15235,
+          17847,
+          624,
+          25139,
+          287,
+          5041,
+          25,
+          8386,
+          151647,
+          151645,
+          151644,
+          872,
+          151646,
+          1318,
+          151654,
+          81581,
+          151647,
+          151645,
+          151644,
+          77091,
+          151646,
+          34484,
+          151654,
+          151647,
+          151646,
+          11822,
+          151654
+        ],
+        "run": {
+          "question": "Bonjour",
+          "answer": "Bonjour ! Comment puis",
+          "tokens": 4,
+          "promptTokens": 40,
+          "reusedTokens": 0,
+          "prefixSource": "none",
+          "contextLimit": 32768,
+          "maxOutputTokens": 4,
+          "prefixCacheBytes": 55748928,
+          "stats": {
+            "gpu": 754,
+            "ram": 517,
+            "net": 6814,
+            "bytes": 2511912960,
+            "httpMs": 235074.69999995828,
+            "q8": 0,
+            "originHits": 44080,
+            "originMisses": 0
+          },
+          "stopReason": "limit",
+          "initializationMs": 1092.5999999977648,
+          "ttftMs": 292231.80000000075,
+          "totalMs": 351526.90000000224,
+          "totalWithPreparationMs": 352619.5,
+          "decodeTokensPerSecond": 0.05059465585515024,
+          "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+          "source": "Hugging Face / OVHcloud S3 direct",
+          "precision": "q4",
+          "cacheMode": "tiered",
+          "kvFormat": "fp32",
+          "pagedWeights": true,
+          "residentBytes": 0
+        },
+        "userTtftMs": 293324.3999999985,
+        "elapsedMs": 353207.6000000015,
+        "phaseText": "Limite de réponse atteinte.",
+        "logicalDisk": "17,42 Go",
+        "wire": "0 Mio depuis le réseau",
+        "gpu": "63,3 Mio résidents",
+        "ram": "126,6 Mio résidents"
+      },
+      "opfs": {
+        "arm": "opfs",
+        "phase": "done",
+        "tokenIds": [
+          81581,
+          753,
+          12255,
+          43729
+        ],
+        "settings": {
+          "hot": "64",
+          "warm": "128",
+          "prefix-budget": "64",
+          "precision": "q4",
+          "kv-format": "fp32",
+          "cache-mode": "tiered",
+          "limit": "4",
+          "fixed-weights": "auto"
+        },
+        "promptTokenIds": [
+          151643,
+          151644,
+          8948,
+          151646,
+          62295,
+          151654,
+          2610,
+          525,
+          11959,
+          6053,
+          11,
+          264,
+          10950,
+          15235,
+          17847,
+          624,
+          25139,
+          287,
+          5041,
+          25,
+          8386,
+          151647,
+          151645,
+          151644,
+          872,
+          151646,
+          1318,
+          151654,
+          81581,
+          151647,
+          151645,
+          151644,
+          77091,
+          151646,
+          34484,
+          151654,
+          151647,
+          151646,
+          11822,
+          151654
+        ],
+        "run": {
+          "question": "Bonjour",
+          "answer": "Bonjour ! Comment puis",
+          "tokens": 4,
+          "promptTokens": 40,
+          "reusedTokens": 0,
+          "prefixSource": "none",
+          "contextLimit": 32768,
+          "maxOutputTokens": 4,
+          "prefixCacheBytes": 55748928,
+          "stats": {
+            "gpu": 754,
+            "ram": 517,
+            "net": 6814,
+            "bytes": 2511912960,
+            "httpMs": 26437.300000049174,
+            "q8": 0,
+            "originHits": 44080,
+            "originMisses": 0
+          },
+          "stopReason": "limit",
+          "initializationMs": 1088.300000000745,
+          "ttftMs": 74720.19999999925,
+          "totalMs": 94621.69999999925,
+          "totalWithPreparationMs": 95710,
+          "decodeTokensPerSecond": 0.1507454361819083,
+          "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+          "source": "Hugging Face / OVHcloud S3 direct",
+          "precision": "q4",
+          "cacheMode": "tiered",
+          "kvFormat": "fp32",
+          "pagedWeights": true,
+          "residentBytes": 0
+        },
+        "userTtftMs": 75808.5,
+        "elapsedMs": 97663.69999999925,
+        "phaseText": "Limite de réponse atteinte.",
+        "logicalDisk": "17,42 Go",
+        "wire": "0 Mio depuis le réseau",
+        "gpu": "63,3 Mio résidents",
+        "ram": "126,6 Mio résidents"
+      }
+    },
+    "opfsCoverage": {
+      "hits": 44113,
+      "hitBytes": 17417659679,
+      "misses": 0,
+      "missBytes": 0
+    },
+    "opfsPreparation": {
+      "bytes": 4880110775,
+      "ranges": 2,
+      "prepareMs": 60718.89999999851,
+      "layout": "complete files in original byte order"
+    }
+  }
+}

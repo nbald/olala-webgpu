@@ -1,0 +1,487 @@
+{
+  "adapter": "Intel Xe-LPG (Meteor Lake), Vulkan",
+  "browser": "Chromium 156.0.8078.79",
+  "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+  "previousReport": "chat-validation.json",
+  "defaultContextTokens": 32768,
+  "maxOutputTokens": null,
+  "prefixBudgetMiB": 512,
+  "method": "Dernière série sur le miroir local, caches vides à l’ouverture du GPU. Les tours 3 et 4 suivent Nouvelle conversation. La mesure au premier token commence après la préparation. Lors d’une correspondance exacte, le premier token est mémorisé. priorIterationTurns et longResponse proviennent de la série précédente du même chantier, avant l’ajout de points de reprise pour les instructions courtes. Les extrémités de la réponse longue sont conservées pour la lisibilité.",
+  "turns": [
+    {
+      "question": "Quelle est la capitale de la France ? Réponds en un mot.",
+      "answer": "Paris",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 0,
+      "prefixSource": "none",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "prefixCacheBytes": 167762880,
+      "stats": {
+        "gpu": 12312,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "initializationMs": 36363.09999990463,
+      "ttftMs": 8911.300000071526,
+      "totalMs": 9122.600000023842,
+      "totalWithPreparationMs": 45485.699999928474,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        "download",
+        "read"
+      ]
+    },
+    {
+      "question": "Dans quel pays se trouve cette ville ? Réponds par une phrase courte.",
+      "answer": "La France est le pays où se trouve Paris.",
+      "tokens": 10,
+      "promptTokens": 91,
+      "reusedTokens": 57,
+      "prefixSource": "live",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "prefixCacheBytes": 286314048,
+      "stats": {
+        "gpu": 9504,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "initializationMs": 3.5,
+      "ttftMs": 3474.5,
+      "totalMs": 4961.5,
+      "totalWithPreparationMs": 4965,
+      "decodeTokensPerSecond": 6.67556742299487,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null,
+        "read",
+        "decode"
+      ]
+    },
+    {
+      "question": "Quelle est la capitale de la France ? Réponds en un mot.",
+      "answer": "Paris",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 56,
+      "prefixSource": "snapshot",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "prefixCacheBytes": 286314048,
+      "stats": {
+        "gpu": 216,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "initializationMs": 1.8000000715255737,
+      "ttftMs": 2,
+      "totalMs": 135.29999995231628,
+      "totalWithPreparationMs": 137.10000002384186,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null
+      ]
+    },
+    {
+      "question": "Combien font 2 + 2 ? Réponds avec un chiffre.",
+      "answer": "4",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 23,
+      "prefixSource": "snapshot",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "prefixCacheBytes": 399790272,
+      "stats": {
+        "gpu": 7344,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "initializationMs": 2,
+      "ttftMs": 2528.899999976158,
+      "totalMs": 2721.2999999523163,
+      "totalWithPreparationMs": 2723.2999999523163,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null,
+        "read"
+      ]
+    }
+  ],
+  "longResponse": {
+    "question": "Recopie des entiers de 1 à 160",
+    "answer": "1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,  … , 155, 156, 157, 158, 159, 160",
+    "tokens": 690,
+    "promptTokens": 770,
+    "reusedTokens": 23,
+    "prefixSource": "snapshot",
+    "prefixCacheBytes": 518997888,
+    "stats": {
+      "gpu": 310392,
+      "ram": 0,
+      "net": 0,
+      "bytes": 0,
+      "httpMs": 0,
+      "q8": 0,
+      "originHits": 0,
+      "originMisses": 0
+    },
+    "stopReason": "eos",
+    "contextLimit": 32768,
+    "maxOutputTokens": null,
+    "initializationMs": 1.899999976158142,
+    "ttftMs": 66178.10000002384,
+    "totalMs": 207523.5,
+    "decodeTokensPerSecond": 4.8824249708054825,
+    "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+    "source": "Miroir HTTP local",
+    "precision": "q4",
+    "cacheMode": "resident",
+    "residentBytes": 3397386240,
+    "peak": 690
+  },
+  "kernels": {
+    "attention": [
+      {
+        "positions": 513,
+        "outputChannels": 4608,
+        "maxAbsoluteError": 2.441131945918329e-05,
+        "wide": true
+      },
+      {
+        "positions": 32768,
+        "outputChannels": 4608,
+        "maxAbsoluteError": 1.4451689018812885e-06,
+        "wide": true
+      }
+    ],
+    "projection": {
+      "rows": 8192,
+      "cols": 1536,
+      "relativeL2": 1.880431642859702e-07,
+      "gpuMilliseconds": {
+        "baseline": [
+          2.605056,
+          2.62144,
+          2.74432,
+          2.768896,
+          2.957312,
+          3.063808
+        ],
+        "subgroups": [
+          0.45056,
+          0.458752,
+          0.516096,
+          0.565248,
+          0.57344,
+          0.671744
+        ]
+      }
+    }
+  },
+  "remoteBatch": {
+    "layer": 0,
+    "experts": [
+      184,
+      3,
+      217,
+      107,
+      66,
+      103
+    ],
+    "bytes": 2211840,
+    "sha256": "8a68e64f4daa8e29293a54556faae353a3ab4ddb61149ac160c073751f0d4d2d",
+    "baselineSeconds": 33.183,
+    "newHttpReads": [
+      {
+        "hits": 0,
+        "misses": 6,
+        "seconds": 5.37178203498479
+      },
+      {
+        "hits": 6,
+        "misses": 0,
+        "seconds": 0.009318218915723264
+      },
+      {
+        "hits": 6,
+        "misses": 0,
+        "seconds": 0.011391100008040667
+      }
+    ]
+  },
+  "priorIterationTurns": [
+    {
+      "question": "Quelle est la capitale de la France ? Réponds en un mot.",
+      "answer": "Paris",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 0,
+      "prefixSource": "none",
+      "prefixCacheBytes": 111411840,
+      "stats": {
+        "gpu": 12312,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "initializationMs": 29636.299999952316,
+      "ttftMs": 6426.5,
+      "totalMs": 6611.100000023842,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        "download",
+        "read"
+      ]
+    },
+    {
+      "question": "Dans quel pays se trouve cette ville ? Réponds par une phrase courte.",
+      "answer": "La France est le pays où se trouve Paris.",
+      "tokens": 10,
+      "promptTokens": 91,
+      "reusedTokens": 57,
+      "prefixSource": "live",
+      "prefixCacheBytes": 171547584,
+      "stats": {
+        "gpu": 9504,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "initializationMs": 2,
+      "ttftMs": 2617.5,
+      "totalMs": 3986.3000000715256,
+      "decodeTokensPerSecond": 7.258064516129032,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null,
+        "read",
+        "decode"
+      ]
+    },
+    {
+      "question": "Quelle est la capitale de la France ? Réponds en un mot.",
+      "answer": "Paris",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 56,
+      "prefixSource": "snapshot",
+      "prefixCacheBytes": 171547584,
+      "stats": {
+        "gpu": 216,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "initializationMs": 3.399999976158142,
+      "ttftMs": 7.100000023841858,
+      "totalMs": 136.39999997615814,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null
+      ]
+    },
+    {
+      "question": "Combien font 2 + 2 ? Réponds avec un chiffre.",
+      "answer": "4",
+      "tokens": 1,
+      "promptTokens": 56,
+      "reusedTokens": 23,
+      "prefixSource": "snapshot",
+      "prefixCacheBytes": 228672768,
+      "stats": {
+        "gpu": 7344,
+        "ram": 0,
+        "net": 0,
+        "bytes": 0,
+        "httpMs": 0,
+        "q8": 0,
+        "originHits": 0,
+        "originMisses": 0
+      },
+      "stopReason": "eos",
+      "contextLimit": 32768,
+      "maxOutputTokens": null,
+      "initializationMs": 2.1999999284744263,
+      "ttftMs": 2641.8000000715256,
+      "totalMs": 2820.3000000715256,
+      "decodeTokensPerSecond": null,
+      "revision": "9878ae6397873e31547cde7e6daef5e7e3eb381b",
+      "source": "Miroir HTTP local",
+      "precision": "q4",
+      "cacheMode": "resident",
+      "residentBytes": 3397386240,
+      "phases": [
+        null,
+        "read"
+      ]
+    }
+  ],
+  "sharedInstructions": [
+    {
+      "answer": "4",
+      "reusedTokens": 23,
+      "promptTokens": 95,
+      "prefixSource": "snapshot",
+      "ttftMs": 4011.4000000953674
+    },
+    {
+      "answer": "3",
+      "reusedTokens": 71,
+      "promptTokens": 95,
+      "prefixSource": "snapshot",
+      "ttftMs": 1396.7999999523163
+    }
+  ],
+  "reference": [
+    {
+      "origin": "Miroir HTTP local",
+      "mode": "resident",
+      "ids": [
+        151643,
+        151644,
+        9125,
+        198,
+        25
+      ],
+      "reused": 4,
+      "restoredLogitsBitIdentical": true,
+      "vocabulary": 151936,
+      "gpuAndCpuTop1": 220,
+      "gpuCpuRelativeL2": 1.1052980880776886e-05
+    },
+    {
+      "origin": "Hugging Face HTTPS",
+      "mode": "tiered",
+      "ids": [
+        151643,
+        151644
+      ],
+      "reused": 1,
+      "restoredLogitsBitIdentical": true,
+      "vocabulary": 151936,
+      "gpuAndCpuTop1": 267,
+      "gpuCpuRelativeL2": 7.953069143695757e-06
+    }
+  ],
+  "precisionSwitch": {
+    "question": "Combien font 2 + 2 ? Réponds avec un chiffre.",
+    "cacheMode": "tiered",
+    "expertBudgetMiB": {
+      "gpu": 384,
+      "ram": 768
+    },
+    "turns": [
+      {
+        "precision": "q4",
+        "answer": "4",
+        "promptTokens": 56,
+        "reusedTokens": 0,
+        "prefixSource": "none",
+        "ttftMs": 7869.800000071526,
+        "stopReason": "eos",
+        "q8ExpertVisits": 0
+      },
+      {
+        "precision": "mixed",
+        "answer": "4",
+        "promptTokens": 56,
+        "reusedTokens": 0,
+        "prefixSource": "none",
+        "ttftMs": 7714.5,
+        "stopReason": "eos",
+        "q8ExpertVisits": 7
+      },
+      {
+        "precision": "mixed",
+        "answer": "4",
+        "promptTokens": 56,
+        "reusedTokens": 56,
+        "prefixSource": "snapshot",
+        "ttftMs": 1.899999976158142,
+        "stopReason": "eos",
+        "q8ExpertVisits": 0
+      }
+    ]
+  }
+}

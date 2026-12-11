@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Olala · Banc d’essai WebGPU</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="weights.js"></script>
+  <script defer src="reference.js"></script>
+  <script defer src="cache.js"></script>
+  <script defer src="gpu.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main>
+  <header><strong>Olala</strong><span>Banc d’essai WebGPU</span></header>
+  <section class="intro">
+    <p class="model">Olala-v1.0-mini-7A1B</p>
+    <h1>Un bloc, trois caches.</h1>
+    <p>Mesurer le même calcul avec six experts chargés depuis le réseau, la RAM puis la mémoire GPU.</p>
+  </section>
+  <form id="controls">
+    <label>Poids des experts<select id="profile"><option value="mlx">Q4 publié par OVH</option><option value="local">Quantifier depuis BF16</option></select></label>
+    <label>Couche (0–35)<input id="layer" type="number" min="0" max="35" step="1" value="0" required></label>
+    <label>Graine de l’entrée<input id="seed" type="number" min="0" max="4294967295" step="1" value="42" required></label>
+    <button id="run">Lancer les trois mesures</button>
+    <label class="toggle"><input id="quality" type="checkbox">Mesurer aussi l’écart au BF16 par expert (+6,75 Mio)</label>
+  </form>
+  <p id="status" role="status" aria-live="polite">Entrée déterministe de 1 536 valeurs. Les transferts commencent au lancement.</p>
+  <section class="results" aria-label="Résultats">
+    <div class="section-title"><h2>Mesures</h2><button type="button" id="save" hidden>Exporter en JSON</button></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Source des experts</th><th>Temps total</th><th>Calcul GPU</th><th>Chargement distant¹</th><th>Poids reçus</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <p class="note">¹ Lecture des plages HTTP et préparation des blocs Q4. Les poids fixes et les en-têtes sont chargés avant le chronométrage.</p>
+  </section>
+  <section><h2>Vérification numérique</h2><p id="check">La sortie du bloc et le routage seront comparés à une référence CPU.</p>
+  <dl id="details"></dl></section>
+  <footer>Experts routés Q4 · projections fixes du checkpoint BF16 · accumulation FP32</footer>
+</main>
+</body></html>

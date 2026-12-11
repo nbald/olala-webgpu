@@ -1,0 +1,15 @@
+{
+  "q8_layers": [],
+  "q8_experts": {
+    "0": [
+      3,
+      66,
+      107,
+      184
+    ]
+  },
+  "relative_l2_threshold": 0.04,
+  "reports": [
+    "mesure-mlx-couche0-graine42.json"
+  ]
+}
